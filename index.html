@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja" data-game="day5">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Day5｜数字順クリックゲーム</title>
+  <link rel="stylesheet" href="./assets_base.css" />
+  <link rel="stylesheet" href="./game.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 id="title" class="title">数字順クリックゲーム</h1>
+      <p id="desc" class="desc">1〜25を順番にクリックして最速を目指そう</p>
+    </header>
+
+    <section class="panel">
+      <div class="stage">
+        <!-- LEFT: board -->
+        <div class="board-wrap">
+          <div id="gameArea" class="game-area" role="application" aria-label="ゲームエリア"></div>
+          <div class="controls controls-mobile">
+            <button type="button" class="btn primary" data-action="start">START</button>
+            <button type="button" class="btn" data-action="reset">RESET</button>
+          </div>
+          
+        </div>
+
+        <!-- RIGHT: panel -->
+        <aside class="side">
+          <div class="side-inner">
+            <div class="side-box">
+              <div class="side-label">TIME</div>
+              <div id="time" class="side-value">--</div>
+            </div>
+
+            <div class="side-box">
+              <div class="side-label">SCORE</div>
+              <div id="score" class="side-value">0</div>
+            </div>
+
+            <div class="side-box">
+              <div class="side-label">BEST</div>
+              <div id="best" class="side-value">0</div>
+            </div>
+
+            <!-- 説明＆スコア内訳（左揃え） -->
+            <div class="side-desc">
+              <div class="desc-col">
+                <p class="desc-title">遊び方</p>
+                <ul class="desc-list">
+                  <li>STARTで数字が表示されます</li>
+                  <li>1→25の順でクリック</li>
+                  <li>ミスは減点（ゲームオーバーなし）</li>
+                </ul>
+              </div>
+
+              <div class="desc-col">
+                <p class="desc-title">スコア内訳</p>
+                <pre id="breakdown" class="breakdown">（クリアすると表示）</pre>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <p id="message" class="message"></p>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">START</button>
+        <button id="resetBtn" class="btn">RESET</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small id="meta"></small>
+    </footer>
+  </main>
+
+  <script src="./assets_core.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
